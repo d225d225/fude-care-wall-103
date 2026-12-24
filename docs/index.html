@@ -4,211 +4,344 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>服務學習・把溫暖帶回來｜永平高中 103 班</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-  :root { --cream:#FBF5E9; --apricot:#F9DDB5; --orange:#F2A04A; --forest:#2F6B4F; --leaf:#D4E8DA; --line:#E6D3B3; }
-  body { background:var(--cream); color:#000; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; }
+  :root {
+    --paper:#FBF6EA; --card:#FFFDF7; --line:#E3D2B0; --apricot:#F6D9A8; --orange:#F2A04A;
+    --mint:#CFE6D6; --forest:#2F6B4F; --rose:#F4CFC9;
+    --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; color:#000; font-family:var(--sans); font-size:17px; line-height:1.75;
+    background-color:var(--paper); background-image:radial-gradient(#E6D8B8 1.2px, transparent 1.2px); background-size:24px 24px; }
+  h1, h2, h3 { font-family:var(--serif); margin:0; line-height:1.4; }
+  p { margin:0; }
+  button, input, select, textarea { font:inherit; color:#000; }
   ::placeholder { color:#000; font-style:italic; opacity:1; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:1.25rem; box-shadow:0 2px 10px rgba(120,80,20,.10); }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; border-radius:9999px; padding:.55rem 1.1rem; min-height:44px; font-weight:700; border:1.5px solid #000; color:#000; transition:transform .15s, box-shadow .15s; cursor:pointer; }
-  .btn:hover { transform:translateY(-1px); box-shadow:0 3px 8px rgba(0,0,0,.15); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+
+  /* 頂端列 */
+  .topbar { background:rgba(251,246,234,.92); border-bottom:1.5px dashed var(--line); position:relative; z-index:20; }
+  .topbar-inner { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:54px; }
+  .school { font-family:var(--serif); font-weight:600; }
+  .teacher-area { display:flex; align-items:center; gap:10px; }
+  .teacher-tag { background:var(--apricot); border:2px solid var(--orange); padding:2px 12px; border-radius:99px; font-weight:700; font-size:.9rem; }
+
+  /* 按鈕 */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:46px; padding:.5rem 1.2rem; border-radius:99px;
+    border:2px solid #000; font-weight:700; cursor:pointer; background:#fff; transition:transform .15s, box-shadow .15s; }
+  .btn:hover { transform:translateY(-1px); box-shadow:0 3px 0 rgba(0,0,0,.18); }
   .btn:active { transform:scale(.97); }
   .btn:disabled { cursor:wait; opacity:.6; transform:none; box-shadow:none; }
   .btn-main { background:var(--orange); }
-  .btn-sub { background:var(--leaf); }
-  .btn-soft { background:#fff; }
+  .btn-sub { background:var(--mint); }
+  .btn-xl { min-height:56px; padding:.6rem 2rem; font-size:1.2rem; box-shadow:0 4px 0 #000; }
+  .btn-xl:hover { box-shadow:0 5px 0 #000; }
   .btn-danger { background:#C0392B; color:#fff; border-color:#C0392B; }
-  .btn-sm { min-height:36px; padding:.25rem .8rem; font-size:.875rem; }
-  .tag { display:inline-block; border-radius:9999px; padding:.1rem .6rem; font-size:.75rem; border:1px solid #000; }
-  .tag-seg { background:var(--apricot); }
-  .tag-cult { background:var(--leaf); cursor:help; }
-  .chip { cursor:pointer; user-select:none; border:1.5px solid #000; border-radius:9999px; padding:.3rem .8rem; font-size:.85rem; background:#fff; min-height:36px; }
+  .btn-quiet { background:transparent; border:2px solid var(--line); font-weight:500; }
+  .btn-quiet:hover { background:#fff; border-color:var(--orange); box-shadow:none; }
+  .btn-sm { min-height:38px; padding:.2rem .9rem; font-size:.9rem; }
+
+  /* 標題區 */
+  .hero { position:relative; overflow:hidden; text-align:center; padding:34px 0 0;
+    background:linear-gradient(180deg,#F9E3BC 0%,#F2EBCB 55%,#E3F0E1 100%); }
+  .hero-inner { position:relative; padding-bottom:26px; }
+  .eyebrow { display:inline-block; padding:2px 16px; border:1.5px dashed #000; border-radius:99px; font-weight:700; font-size:.92rem; background:rgba(255,255,255,.6); }
+  .hero h1 { font-weight:900; font-size:clamp(2rem, 6.5vw, 3.4rem); margin-top:14px; letter-spacing:.04em; }
+  .mark { background:linear-gradient(transparent 60%, rgba(242,160,74,.55) 60%); padding:0 .15em; }
+  .sub { font-family:var(--serif); font-weight:600; font-size:clamp(1.05rem, 3.2vw, 1.35rem); margin-top:10px; }
+  .date { margin-top:2px; font-weight:500; }
+  .note-quote { max-width:640px; margin:20px auto 0; padding:14px 22px; background:var(--card); border:1.5px solid var(--line);
+    border-radius:6px; box-shadow:2px 3px 0 rgba(120,80,20,.15); font-family:var(--serif); font-weight:600; font-size:1.15rem; position:relative; transform:rotate(-.4deg); }
+  .note-quote::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px; background:rgba(244,207,201,.85); transform:rotate(-2deg); }
+  .progress { max-width:560px; margin:22px auto 0; text-align:left; }
+  .progress-row { display:flex; justify-content:space-between; align-items:baseline; font-weight:700; }
+  .progress-row .big { font-family:var(--serif); font-size:1.6rem; }
+  .track { height:12px; border-radius:99px; border:2px solid #000; background:#fff; overflow:hidden; margin-top:4px; }
+  .fill { height:100%; width:0; background:var(--forest); transition:width .6s ease; }
+  .hero .btn-xl { margin-top:22px; }
+  .wave { display:block; width:100%; height:34px; margin-top:-1px; }
+  .snow { position:absolute; top:-1.5rem; animation:fall linear infinite; pointer-events:none; }
+  @keyframes fall { to { transform:translateY(32rem) rotate(240deg); } }
+  @keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.35)} 100%{transform:scale(1)} }
+  @keyframes rise { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+  .pop { animation:pop .35s ease; }
+  .rise { animation:rise .4s ease both; }
+  @media (prefers-reduced-motion: reduce) { .snow, .pop, .rise { animation:none !important; } html { scroll-behavior:auto; } }
+
+  /* 區塊標題 */
+  .section-title { font-size:1.7rem; font-weight:900; margin:30px 0 8px; }
+  .section-title small { font-family:var(--sans); font-size:.95rem; font-weight:500; }
+
+  /* 教師管理工具 */
+  .teacher-panel { background:var(--card); border:3px solid var(--orange); border-radius:14px; padding:6px 20px 20px; margin-top:26px; }
+  .teacher-panel .section-title { margin-top:14px; }
+  .tool { border-top:2px dashed var(--line); padding:14px 0; }
+  .tool:first-of-type { border-top:0; }
+  .tool h3 { font-size:1.15rem; font-weight:900; margin-bottom:2px; }
+  .tool .desc { margin-bottom:10px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .stat { display:inline-block; padding:2px 14px; border-radius:99px; background:var(--mint); border:1.5px solid #000; font-weight:700; }
+  .chip { cursor:pointer; user-select:none; border:2px solid #000; border-radius:99px; padding:2px 14px; min-height:38px; background:#fff; font-size:.92rem; }
   .chip.on { background:var(--orange); font-weight:700; }
-  .chip.on-g { background:var(--leaf); font-weight:700; }
-  .clamp2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .field { width:100%; border:1.5px solid #000; border-radius:.75rem; padding:.55rem .75rem; background:#fff; min-height:44px; font-size:1rem; }
+  .chip.on-g { background:var(--mint); font-weight:700; }
+  .table-wrap { overflow-x:auto; margin-top:12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; }
+  table.adm { width:100%; min-width:780px; border-collapse:collapse; }
+  table.adm th, table.adm td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  table.adm th { background:var(--apricot); position:sticky; top:0; font-weight:700; }
+  table.adm th, table.adm td:nth-child(-n+3) { white-space:nowrap; }
+
+  /* 篩選 */
+  .filterbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:6px 0 10px; }
+  .filter-panel { background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:12px; }
+  .filter-panel .grp { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; }
+  .grp-label { font-weight:700; margin-right:4px; }
+
+  /* 心得牆（手札卡片） */
+  .wall { columns:1; column-gap:24px; padding-top:14px; }
+  @media (min-width:720px) { .wall { columns:2; } }
+  @media (min-width:1040px) { .wall { columns:3; } }
+  .note { --c:var(--apricot); --tape:rgba(246,217,168,.9); position:relative; break-inside:avoid; margin:0 0 30px; padding:22px 20px 16px 22px;
+    background:var(--card); border:1.5px solid var(--line); border-left:7px solid var(--c); border-radius:4px;
+    box-shadow:3px 4px 0 rgba(120,80,20,.14); cursor:pointer; transition:transform .2s, box-shadow .2s; }
+  .note::before { content:""; position:absolute; top:-12px; left:50%; width:88px; height:24px; margin-left:-44px; background:var(--tape); transform:rotate(-3deg); }
+  .note:nth-child(3n+2) { --c:var(--mint); --tape:rgba(207,230,214,.95); }
+  .note:nth-child(3n+3) { --c:var(--rose); --tape:rgba(244,207,201,.95); }
+  .note:nth-child(odd) { transform:rotate(-.35deg); }
+  .note:nth-child(even) { transform:rotate(.35deg); }
+  .note:hover { transform:rotate(0) translateY(-3px); box-shadow:4px 7px 0 rgba(120,80,20,.18); }
+  .note-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-weight:700; font-size:.95rem; }
+  .note-title { font-size:1.35rem; font-weight:900; margin:6px 0 8px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .tag { display:inline-block; border:1.5px solid #000; border-radius:99px; padding:0 10px; font-size:.82rem; line-height:1.7; }
+  .tag-seg { background:var(--apricot); }
+  .tag-cult { background:var(--mint); cursor:help; }
+  .tag-more { background:#fff; }
+  .excerpt { margin-top:12px; }
+  .clamp { display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; }
+  .clamp3 { -webkit-line-clamp:3; }
+  .clamp2 { -webkit-line-clamp:2; }
+  .quote { margin:12px 0 0; padding:6px 12px; border-left:3px solid var(--orange); background:rgba(246,217,168,.35); font-family:var(--serif); font-weight:600; }
+  .quote small { display:block; font-family:var(--sans); font-weight:700; font-size:.8rem; }
+  .note-foot { display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-weight:700; font-size:.92rem; }
+  .like { display:inline-flex; align-items:center; gap:4px; min-height:38px; padding:0 14px; border-radius:99px; border:2px solid #000; background:#fff; cursor:pointer; font-weight:700; }
+  .like.on { background:var(--orange); }
+  .teacher-box { margin-top:12px; padding-top:10px; border-top:2px dashed var(--line); cursor:default; }
+  .teacher-box .row { margin-top:6px; }
+
+  .empty { text-align:center; background:var(--card); border:1.5px dashed var(--line); border-radius:12px; padding:44px 16px; }
+  .empty .ico { font-size:2.4rem; }
+  .empty .t { font-family:var(--serif); font-weight:900; font-size:1.3rem; margin-top:4px; }
+
+  /* 表單與視窗 */
+  .modal { position:fixed; inset:0; background:rgba(60,40,10,.5); display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:16px; z-index:50; }
+  .sheet { width:100%; max-width:760px; margin:12px 0; padding:24px 22px; background:var(--card); border:1.5px solid var(--line); border-radius:8px; box-shadow:4px 6px 0 rgba(0,0,0,.15); animation:rise .35s ease both; position:relative; }
+  .sheet.narrow { max-width:400px; margin-top:70px; }
+  .sheet-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .sheet-head h2 { font-size:1.55rem; font-weight:900; }
+  .label { display:block; margin-top:18px; font-weight:700; }
+  .hint { font-size:.9rem; margin-top:4px; }
+  .field { width:100%; min-height:46px; margin-top:4px; padding:.5rem .8rem; background:#fff; border:2px solid #000; border-radius:10px; }
   .field:focus { outline:3px solid var(--orange); outline-offset:1px; }
-  .opt { display:flex; gap:.6rem; align-items:flex-start; border:1.5px solid var(--line); border-radius:.9rem; padding:.6rem .8rem; background:#fff; cursor:pointer; }
-  .opt:has(input:checked) { border-color:var(--forest); background:var(--leaf); }
-  .opt input { margin-top:.3rem; width:1.1rem; height:1.1rem; accent-color:var(--forest); flex:none; }
-  .seg-opt { display:inline-flex; gap:.4rem; align-items:center; border:1.5px solid var(--line); border-radius:9999px; padding:.4rem .9rem; background:#fff; cursor:pointer; min-height:40px; }
+  textarea.field { resize:vertical; }
+  .opts { display:grid; gap:8px; margin-top:8px; }
+  @media (min-width:640px) { .opts { grid-template-columns:1fr 1fr; } }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:2px solid var(--line); border-radius:12px; background:#fff; cursor:pointer; }
+  .opt:has(input:checked) { border-color:var(--forest); background:var(--mint); }
+  .opt input { margin-top:5px; width:1.15rem; height:1.15rem; accent-color:var(--forest); flex:none; }
+  .segs { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .seg-opt { display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:4px 14px; border:2px solid var(--line); border-radius:99px; background:#fff; cursor:pointer; }
   .seg-opt:has(input:checked) { border-color:#000; background:var(--apricot); font-weight:700; }
   .seg-opt input { width:1.05rem; height:1.05rem; accent-color:var(--forest); }
-  .overlay { position:fixed; inset:0; background:rgba(60,40,10,.45); display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:1rem; z-index:50; }
-  .overlay.hidden { display:none; }
-  .progress-track { height:1.1rem; border-radius:9999px; background:#fff; border:1.5px solid #000; overflow:hidden; }
-  .progress-fill { height:100%; background:var(--forest); transition:width .6s ease; }
-  #tip { position:fixed; z-index:100; max-width:18rem; background:var(--apricot); border:1.5px solid #000; border-radius:.75rem; padding:.5rem .75rem; font-size:.85rem; box-shadow:0 4px 14px rgba(0,0,0,.2); pointer-events:none; }
-  #tip.hidden { display:none; }
-  .snow { position:absolute; top:-1.5rem; animation:fall linear infinite; pointer-events:none; }
-  @keyframes fall { to { transform:translateY(34rem) rotate(240deg); } }
-  @keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.35)} 100%{transform:scale(1)} }
-  .pop { animation:pop .35s ease; }
-  @keyframes rise { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
-  .rise { animation:rise .4s ease both; }
-  @media (prefers-reduced-motion: reduce) { .snow, .pop, .rise { animation:none !important; } }
-  table.adm th, table.adm td { border-bottom:1px solid var(--line); padding:.5rem .6rem; text-align:left; vertical-align:top; }
-  table.adm th { background:var(--apricot); position:sticky; top:0; }
+  .grid3 { display:grid; gap:12px; }
+  @media (min-width:700px) { .grid3 { grid-template-columns:repeat(3,1fr); } }
+  .actions { display:flex; gap:12px; justify-content:flex-end; margin-top:24px; flex-wrap:wrap; }
+  .detail-sec { margin-top:14px; }
+  .detail-sec b { display:block; }
+  .detail-sec p { white-space:pre-wrap; }
+  hr.rule { border:0; border-top:2px dashed #000; margin:16px 0; }
+
+  #tip { position:fixed; z-index:100; max-width:18rem; background:var(--apricot); border:2px solid #000; border-radius:10px; padding:8px 12px; font-size:.88rem; line-height:1.6; box-shadow:0 4px 14px rgba(0,0,0,.2); pointer-events:none; }
+  #toast { position:fixed; left:50%; bottom:84px; transform:translateX(-50%); z-index:120; max-width:90vw; text-align:center; background:var(--card); border:2px solid #000; border-radius:12px; padding:10px 20px; font-weight:700; box-shadow:3px 4px 0 rgba(0,0,0,.2); }
+  .fab { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:30; box-shadow:0 4px 0 #000; }
+  @media (min-width:760px) { .fab { display:none; } }
+  footer { text-align:center; font-weight:500; padding:30px 18px 96px; font-size:.9rem; }
 </style>
 </head>
 <body>
 
-<!-- 教師管理入口 -->
-<button id="btnLock" class="absolute top-3 right-3 z-40 w-10 h-10 rounded-full bg-white border border-black flex items-center justify-center text-base" title="教師管理" aria-label="教師管理">🔒</button>
-
-<!-- Hero -->
-<header class="relative overflow-hidden">
-  <div id="snowLayer" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-  <div class="relative max-w-5xl mx-auto px-4 pt-12 pb-6 text-center">
-    <span class="inline-block rounded-full px-4 py-1 border border-black bg-[var(--leaf)] font-bold text-sm">🎄 青銀共融・平安吉祥</span>
-    <h1 class="mt-4 text-3xl md:text-5xl font-black leading-tight">服務學習・把溫暖帶回來</h1>
-    <p class="mt-3 text-lg md:text-xl font-bold">永平高中 103 班｜福德護理之家關懷活動</p>
-    <p class="mt-1 font-bold">2026.12.23（三）14:00–16:00　主題「平安吉祥」</p>
-
-    <div class="card mt-5 mx-auto max-w-2xl px-5 py-4">
-      <p class="text-lg leading-relaxed">一次彎腰傾聽，一句溫暖問候：在付出的過程裡，遇見更好的自己。</p>
-    </div>
-
-    <div class="card mt-5 mx-auto max-w-2xl px-5 py-4">
-      <div class="flex justify-between items-end mb-2">
-        <span class="font-bold">已打卡分享 <span id="doneNum" class="text-2xl">0</span> / <span id="totalNum">32</span> 人</span>
-        <span id="donePct" class="font-bold">0%</span>
-      </div>
-      <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
-    </div>
-
-    <div class="mt-6 flex flex-wrap gap-3 justify-center">
-      <button id="btnPost" class="btn btn-main text-lg">我要發表心得 ✍️</button>
-      <button id="btnWall" class="btn btn-sub">心得牆 🖼️</button>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="school">🎄 永平高中 103 班・服務學習</div>
+    <div class="teacher-area">
+      <span id="teacherTag" class="teacher-tag" hidden>👩‍🏫 教師模式</span>
+      <button id="teacherBtn" class="btn btn-quiet btn-sm" type="button">教師管理登入</button>
     </div>
   </div>
 </header>
 
-<!-- 篩選 -->
-<section class="max-w-6xl mx-auto px-4 mt-4">
-  <div class="card px-4 py-3">
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="font-bold mr-1">活動環節：</span>
-      <div id="filterSeg" class="flex flex-wrap gap-2"></div>
+<section class="hero">
+  <div id="snowLayer" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">青銀共融・平安吉祥</span>
+    <h1><span class="mark">服務學習・把溫暖帶回來</span></h1>
+    <p class="sub">永平高中 103 班｜福德護理之家關懷活動</p>
+    <p class="date">2026.12.23（三）14:00–16:00　主題「平安吉祥」</p>
+
+    <p class="note-quote">一次彎腰傾聽，一句溫暖問候：在付出的過程裡，遇見更好的自己。</p>
+
+    <div class="progress">
+      <div class="progress-row"><span>已打卡分享 <span id="doneNum" class="big">0</span> / <span id="totalNum">32</span> 人</span><span id="donePct">0%</span></div>
+      <div class="track"><div id="progressFill" class="fill"></div></div>
     </div>
-    <div class="flex flex-wrap items-center gap-2 mt-3">
-      <span class="font-bold mr-1">我的經驗：</span>
-      <div id="filterCult" class="flex flex-wrap gap-2"></div>
-    </div>
+
+    <button id="btnPost" class="btn btn-main btn-xl" type="button">✍️ 我要發表心得</button>
   </div>
-  <p id="wallCount" class="mt-3 font-bold"></p>
+  <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 C150,34 300,4 450,16 C600,28 750,6 900,16 C1050,26 1125,12 1200,18 L1200,34 L0,34 Z" fill="#FBF6EA"/></svg>
 </section>
 
-<!-- 心得牆 -->
-<main class="max-w-6xl mx-auto px-4 pb-16 mt-3">
-  <div id="wall" class="columns-1 sm:columns-2 lg:columns-3 gap-4"></div>
-  <div id="wallEmpty" class="hidden card text-center py-14 px-4">
-    <p class="text-4xl" id="emptyIcon">🌱</p>
-    <p class="mt-2 font-bold text-lg" id="emptyTitle">目前還沒有符合條件的心得</p>
-    <p class="mt-1" id="emptyDesc">成為第一位分享的人吧！</p>
-    <button id="btnRetry" class="hidden btn btn-main mt-4">重新載入</button>
-  </div>
-</main>
+<main class="wrap">
 
-<footer class="text-center pb-10 font-bold text-sm">永平高中 103 班 · 青銀共融 · 福德護理之家關懷活動</footer>
+  <!-- 教師管理工具（登入後才出現） -->
+  <section id="teacherPanel" class="teacher-panel" hidden>
+    <h2 class="section-title">👩‍🏫 教師管理工具</h2>
+    <p>這一區只有登入教師模式的人看得到。學生看到的畫面，姓名一律是遮罩的（例如 王＊閎）；完整姓名只會顯示在這裡和下方每張卡片的「老師專用」區。</p>
 
-<!-- 發表心得 Modal -->
-<div id="mPost" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mPostTitle">
-  <form id="formPost" class="card w-full max-w-3xl my-4 p-5 md:p-7 rise">
-    <div class="flex justify-between items-start">
-      <h2 id="mPostTitle" class="text-2xl font-black">✍️ 發表我的心得</h2>
-      <button type="button" data-close class="btn btn-soft btn-sm" aria-label="關閉">✕</button>
-    </div>
-
-    <label class="block mt-5 font-bold" for="fStudent">我是誰（座號＋姓名）</label>
-    <select id="fStudent" class="field mt-1" required></select>
-    <p id="editHint" class="hidden mt-2 font-bold">✅ 你已發表過，已載入舊資料，修改後按「送出」即可更新。</p>
-    <p id="lockHint" class="hidden mt-2 font-bold">⚠️ 這個座號的心得是在另一台裝置發表的，無法在這裡修改。要修改請找老師協助。</p>
-
-    <label class="block mt-5 font-bold" for="fTitle">一句話總結 <span class="text-sm">（必填）</span></label>
-    <input id="fTitle" class="field mt-1" maxlength="40" required placeholder="例：原來陪伴就是最好的禮物">
-
-    <p class="mt-5 font-bold">印象最深的活動環節 <span class="text-sm">（可複選）</span></p>
-    <div id="fSegs" class="mt-2 flex flex-wrap gap-2"></div>
-
-    <p id="cultTitle" class="mt-5 font-bold text-lg">哪些句子像你今天的經驗？ <span class="text-sm">（可複選，至少選 1 個）</span></p>
-    <p class="mt-1 text-sm">打勾就好，不用寫字，可以選好幾個。例如你聽阿公講年輕時當兵的故事，就勾「我發現長輩有我原本不知道的故事」。</p>
-    <div id="fCults" class="mt-2 grid md:grid-cols-2 gap-2"></div>
-
-    <h3 class="mt-7 text-lg font-black">🌿 服務學習反思（What／And／So What）</h3>
-    <label class="block mt-3 font-bold" for="fWhat">What（服務學習內容）</label>
-    <textarea id="fWhat" rows="3" maxlength="600" class="field mt-1" placeholder="今天我做了什麼？看見、聽到、接觸到什麼？"></textarea>
-    <label class="block mt-3 font-bold" for="fAnd">And（過程摘要）</label>
-    <textarea id="fAnd" rows="3" maxlength="600" class="field mt-1" placeholder="長輩或夥伴的反應、印象最深的互動？"></textarea>
-
-    <p class="mt-4 font-bold">So What（學習要點）</p>
-    <div class="grid md:grid-cols-3 gap-3 mt-1">
-      <div><label class="block text-sm font-bold" for="fJoy">服務中最大的快樂</label><textarea id="fJoy" rows="4" maxlength="400" class="field mt-1"></textarea></div>
-      <div><label class="block text-sm font-bold" for="fLearn">服務中最大的學習</label><textarea id="fLearn" rows="4" maxlength="400" class="field mt-1"></textarea></div>
-      <div><label class="block text-sm font-bold" for="fFrus">服務中最主要的挫折與如何克服</label><textarea id="fFrus" rows="4" maxlength="400" class="field mt-1"></textarea></div>
-    </div>
-
-    <div class="mt-6 flex gap-3 justify-end">
-      <button type="button" data-close class="btn btn-soft">取消</button>
-      <button id="btnSubmit" type="submit" class="btn btn-main">送出心得 🎁</button>
-    </div>
-  </form>
-</div>
-
-<!-- 詳情 Modal -->
-<div id="mDetail" class="overlay hidden" role="dialog" aria-modal="true">
-  <div class="card w-full max-w-2xl my-4 p-5 md:p-7 rise">
-    <div class="flex justify-end"><button data-close class="btn btn-soft btn-sm" aria-label="關閉">✕</button></div>
-    <div id="detailBody"></div>
-  </div>
-</div>
-
-<!-- 密碼 Modal -->
-<div id="mPwd" class="overlay hidden" role="dialog" aria-modal="true">
-  <form id="formPwd" class="card w-full max-w-sm my-16 p-6 rise">
-    <h2 class="text-xl font-black">🔒 教師管理</h2>
-    <label class="block mt-3 font-bold" for="fPwd">請輸入密碼</label>
-    <input id="fPwd" type="password" class="field mt-1" autocomplete="off">
-    <p id="pwdErr" class="hidden mt-2 font-bold"></p>
-    <div class="mt-5 flex gap-3 justify-end">
-      <button type="button" data-close class="btn btn-soft">取消</button>
-      <button id="btnLogin" type="submit" class="btn btn-main">登入</button>
-    </div>
-  </form>
-</div>
-
-<!-- 教師後台 -->
-<div id="admin" class="hidden fixed inset-0 z-[60] overflow-auto" style="background:var(--cream)">
-  <div class="max-w-6xl mx-auto p-4 md:p-6">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <h2 class="text-2xl font-black">🧑‍🏫 教師後台管理（103 班）</h2>
-      <div class="flex flex-wrap gap-2">
-        <button id="btnCsv" class="btn btn-sub">匯出 CSV（含真實姓名）</button>
-        <button id="btnReset" class="btn btn-danger">清空所有測試資料</button>
-        <button id="btnLogout" class="btn btn-soft">登出後台</button>
+    <div class="tool">
+      <h3>① 繳交狀況總覽</h3>
+      <p class="desc">看每位同學有沒有發表。「已隱藏」的心得學生看不到，但資料還在，可以再設為公開。</p>
+      <div class="row">
+        <span class="stat">已繳交 <span id="admDone">0</span> / <span id="admTotal">0</span></span>
+        <span class="stat">未繳交 <span id="admUndone">0</span></span>
+        <span id="admFilter" class="row">
+          <button class="chip on" data-f="all" type="button">全部</button>
+          <button class="chip" data-f="done" type="button">已繳交</button>
+          <button class="chip" data-f="undone" type="button">未繳交</button>
+        </span>
       </div>
-    </div>
-    <div class="card mt-4 p-4">
-      <div class="flex flex-wrap items-center gap-4">
-        <p class="font-bold">已繳交 <span id="admDone">0</span> / <span id="admTotal">0</span>　未繳交 <span id="admUndone">0</span></p>
-        <div class="flex gap-2" id="admFilter">
-          <button class="chip on" data-f="all">全部</button>
-          <button class="chip" data-f="done">已繳交</button>
-          <button class="chip" data-f="undone">未繳交</button>
-        </div>
-      </div>
-      <div class="mt-3 overflow-x-auto">
-        <table class="adm w-full min-w-[760px]">
+      <div class="table-wrap">
+        <table class="adm">
           <thead><tr><th>座號</th><th>姓名</th><th>狀態</th><th>發表時間</th><th>一句話總結</th><th>❤️</th><th>操作</th></tr></thead>
           <tbody id="admBody"></tbody>
         </table>
       </div>
     </div>
+
+    <div class="tool">
+      <h3>② 匯出全班紀錄</h3>
+      <p class="desc">下載一份 CSV 檔，可以用 Excel 開啟。內容有座號、真實姓名、全部心得、標籤、按讚數、發表時間；沒發表的同學也會列出。</p>
+      <button id="btnCsv" class="btn btn-sub" type="button">⬇️ 匯出完整紀錄（含真實姓名）</button>
+    </div>
+
+    <div class="tool">
+      <h3>③ 清空測試資料</h3>
+      <p class="desc">上線前試用留下的貼文，可以一次清除。<strong>會刪除所有人的心得，無法復原</strong>；學生名單會保留。</p>
+      <button id="btnReset" class="btn btn-danger" type="button">清空所有心得</button>
+    </div>
+
+    <div class="tool">
+      <h3>④ 結束管理</h3>
+      <button id="btnLogout" class="btn btn-quiet" type="button">登出教師模式</button>
+    </div>
+  </section>
+
+  <!-- 心得牆 -->
+  <section id="wallSec" aria-labelledby="wallTitle">
+    <h2 id="wallTitle" class="section-title">💛 全班心得牆 <small id="wallCount"></small></h2>
+    <div class="filterbar">
+      <button id="btnFilter" class="btn btn-quiet btn-sm" type="button" aria-expanded="false">🔎 篩選：全部 ▾</button>
+    </div>
+    <div id="filterPanel" class="filter-panel" hidden>
+      <div class="grp"><span class="grp-label">活動環節：</span><span id="filterSeg" class="row"></span></div>
+      <div class="grp"><span class="grp-label">我的經驗：</span><span id="filterCult" class="row"></span></div>
+    </div>
+
+    <div id="wall" class="wall"></div>
+    <div id="wallEmpty" class="empty" hidden>
+      <div id="emptyIcon" class="ico">🌱</div>
+      <div id="emptyTitle" class="t">還沒有人發表心得</div>
+      <p id="emptyDesc">成為第一位分享的人吧！</p>
+      <button id="btnRetry" class="btn btn-main" type="button" hidden style="margin-top:14px">重新載入</button>
+    </div>
+  </section>
+</main>
+
+<footer>永平高中 103 班・青銀共融・福德護理之家關懷活動</footer>
+
+<button id="fab" class="btn btn-main fab" type="button">✍️ 發表心得</button>
+
+<!-- 發表心得 -->
+<div id="mPost" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mPostTitle">
+  <form id="formPost" class="sheet">
+    <div class="sheet-head">
+      <h2 id="mPostTitle">✍️ 發表我的心得</h2>
+      <button type="button" data-close class="btn btn-sm" aria-label="關閉">✕</button>
+    </div>
+
+    <label class="label" for="fStudent">我是誰（座號＋姓名）</label>
+    <select id="fStudent" class="field" required></select>
+    <p id="editHint" class="hint" hidden><b>✅ 你已發表過，已載入舊資料，修改後按「送出」即可更新。</b></p>
+    <p id="lockHint" class="hint" hidden><b>⚠️ 這個座號的心得是在另一台裝置發表的，無法在這裡修改。要修改請找老師協助。</b></p>
+
+    <label class="label" for="fTitle">一句話總結 <small>（必填）</small></label>
+    <input id="fTitle" class="field" maxlength="40" required placeholder="例：原來陪伴就是最好的禮物">
+
+    <p class="label">印象最深的活動環節 <small>（可複選）</small></p>
+    <div id="fSegs" class="segs"></div>
+
+    <p id="cultTitle" class="label" style="font-size:1.1rem">哪些句子像你今天的經驗？ <small>（可複選，至少選 1 個）</small></p>
+    <p class="hint">打勾就好，不用寫字，可以選好幾個。例如你聽阿公講年輕時當兵的故事，就勾「我發現長輩有我原本不知道的故事」。</p>
+    <div id="fCults" class="opts"></div>
+
+    <h3 style="margin-top:28px;font-size:1.2rem">🌿 服務學習反思（What／And／So What）</h3>
+    <label class="label" for="fWhat">What（服務學習內容）</label>
+    <textarea id="fWhat" rows="3" maxlength="600" class="field" placeholder="今天我做了什麼？看見、聽到、接觸到什麼？"></textarea>
+    <label class="label" for="fAnd">And（過程摘要）</label>
+    <textarea id="fAnd" rows="3" maxlength="600" class="field" placeholder="長輩或夥伴的反應、印象最深的互動？"></textarea>
+
+    <p class="label">So What（學習要點）</p>
+    <div class="grid3">
+      <div><label for="fJoy"><b>服務中最大的快樂</b></label><textarea id="fJoy" rows="4" maxlength="400" class="field"></textarea></div>
+      <div><label for="fLearn"><b>服務中最大的學習</b></label><textarea id="fLearn" rows="4" maxlength="400" class="field"></textarea></div>
+      <div><label for="fFrus"><b>服務中最主要的挫折與如何克服</b></label><textarea id="fFrus" rows="4" maxlength="400" class="field"></textarea></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" data-close class="btn">取消</button>
+      <button id="btnSubmit" type="submit" class="btn btn-main">送出心得 🎁</button>
+    </div>
+  </form>
+</div>
+
+<!-- 詳情 -->
+<div id="mDetail" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head"><span></span><button data-close class="btn btn-sm" aria-label="關閉" type="button">✕</button></div>
+    <div id="detailBody"></div>
   </div>
 </div>
 
-<div id="tip" class="hidden"></div>
-<div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] card px-5 py-3 font-bold max-w-[90vw] text-center"></div>
+<!-- 教師登入 -->
+<div id="mLogin" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form id="formPwd" class="sheet narrow">
+    <h2 id="loginTitle" style="font-size:1.4rem;font-weight:900">教師管理登入</h2>
+    <label class="label" for="fPwd">請輸入教師密碼</label>
+    <input id="fPwd" type="password" class="field" autocomplete="off">
+    <p id="pwdErr" class="hint" hidden></p>
+    <div class="actions">
+      <button type="button" data-close class="btn">取消</button>
+      <button id="btnLogin" type="submit" class="btn btn-main">登入</button>
+    </div>
+  </form>
+</div>
+
+<div id="tip" hidden></div>
+<div id="toast" hidden></div>
 
 <script src="config.js"></script>
 <script>
@@ -238,10 +371,9 @@ function setStore(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 
 /* ========== API（Google Apps Script 或本機預覽伺服器） ========== */
 const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-const API_URL = (window.FUDE_API_URL || '').trim() || (isLocal ? '/api' : '');
+const API_URL = isLocal ? '/api' : (window.FUDE_API_URL || '').trim();
 let token = '';
 try { token = sessionStorage.getItem('fudeToken') || ''; } catch(e){}
-function setToken(t){ token = t; try { t ? sessionStorage.setItem('fudeToken', t) : sessionStorage.removeItem('fudeToken'); } catch(e){} }
 
 function api(action, data){
   if (!API_URL) return Promise.reject(new Error('網站還沒連接後端，請通知老師'));
@@ -256,7 +388,7 @@ function api(action, data){
   return req.then(r => { if (!r.ok) throw new Error('連線失敗，請再試一次'); return r.json(); },
                   () => { throw new Error('網路連線不穩，請再試一次'); })
     .then(d => {
-      if (d && d.error) { if (/請先登入/.test(d.error) && token) { setToken(''); closeAdmin(); } throw new Error(d.error); }
+      if (d && d.error) { if (/請先登入/.test(d.error) && token) setTeacher(''); throw new Error(d.error); }
       return d;
     });
 }
@@ -266,13 +398,13 @@ let roster = [], posts = [], postedSeats = [], loaded = false, loadErr = '';
 const liked = loadJSON('fude103_liked_v2', {});
 let fSeg = '', fCult = '', admFilter = 'all', adminData = null;
 
-const nameOf = seat => (roster.find(s => s.seat === seat) || {}).name || '';
 const isPosted = seat => postedSeats.includes(seat);
 const keyOf = seat => getStore('fude103_key_' + seat);
 function ensureKey(seat){
   let k = keyOf(seat);
   if (!k) {
-    const a = new Uint8Array(12); (window.crypto || {getRandomValues:a=>a.forEach((_,i)=>a[i]=Math.random()*256)}).getRandomValues(a);
+    const a = new Uint8Array(12);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (let i = 0; i < a.length; i++) a[i] = Math.random() * 256;
     k = [...a].map(b => b.toString(16).padStart(2,'0')).join(''); setStore('fude103_key_' + seat, k);
   }
   return k;
@@ -282,6 +414,7 @@ function load(silent){
   return api('state').then(d => {
     roster = d.roster || []; posts = d.posts || []; postedSeats = d.postedSeats || [];
     loaded = true; loadErr = ''; renderAll();
+    if (token) loadAdmin(true);
   }).catch(err => {
     loaded = true; loadErr = err.message; renderAll();
     if (!silent) toast('⚠️ 讀取資料失敗：' + err.message);
@@ -291,29 +424,31 @@ function load(silent){
 /* ========== Toast / Modal ========== */
 let toastTimer;
 function toast(msg){
-  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+  const t = $('toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
 }
-function lockScroll(){ document.body.style.overflow = (document.querySelector('.overlay:not(.hidden)') || !$('admin').classList.contains('hidden')) ? 'hidden' : ''; }
-function openM(id){ $(id).classList.remove('hidden'); lockScroll(); }
-function closeM(id){ $(id).classList.add('hidden'); lockScroll(); }
-document.querySelectorAll('.overlay').forEach(ov => {
-  ov.addEventListener('mousedown', e => { if (e.target === ov) closeM(ov.id); });
-  ov.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeM(ov.id)));
+const anyModal = () => [...document.querySelectorAll('.modal')].some(m => !m.hidden);
+function syncUI(){ document.body.style.overflow = anyModal() ? 'hidden' : ''; $('fab').hidden = anyModal(); }
+function openM(id){ $(id).hidden = false; $(id).scrollTop = 0; syncUI(); }
+function closeM(id){ $(id).hidden = true; syncUI(); }
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('mousedown', e => { if (e.target === m) closeM(m.id); });
+  m.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeM(m.id)));
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => { if (!m.hidden) closeM(m.id); }); });
 
 /* ========== Tooltip ========== */
 let tipEl = null;
 function showTip(el){
   const tip = $('tip'); tipEl = el;
   tip.innerHTML = '<b>' + esc(el.dataset.tipTitle || '') + '</b><br>' + esc(el.dataset.tip);
-  tip.classList.remove('hidden');
+  tip.hidden = false;
   const r = el.getBoundingClientRect(), tr = tip.getBoundingClientRect();
   const x = Math.min(Math.max(8, r.left), window.innerWidth - tr.width - 8);
   let y = r.bottom + 6; if (y + tr.height > window.innerHeight - 8) y = r.top - tr.height - 6;
   tip.style.left = x + 'px'; tip.style.top = y + 'px';
 }
-function hideTip(){ $('tip').classList.add('hidden'); tipEl = null; }
+function hideTip(){ $('tip').hidden = true; tipEl = null; }
 const canHover = () => window.matchMedia('(hover:hover)').matches;
 document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (t && canHover()) showTip(t); });
 document.addEventListener('mouseout', e => { if (e.target.closest('[data-tip]') && canHover()) hideTip(); });
@@ -325,6 +460,7 @@ window.addEventListener('scroll', hideTip, true);
 
 const segTag = s => '<span class="tag tag-seg">' + esc(s) + '</span>';
 const cultTag = k => '<span class="tag tag-cult" data-tip-title="' + esc(k) + '" data-tip="' + esc(cultDesc(k)) + '">' + esc(k) + '</span>';
+const moreTag = n => n > 0 ? '<span class="tag tag-more">+' + n + '</span>' : '';
 const labelOf = p => esc(p.seat + ' ' + p.name);
 
 /* ========== 前台渲染 ========== */
@@ -337,49 +473,61 @@ function renderProgress(){
 function renderFilters(){
   const mk = (list, cur, cls) => ['全部'].concat(list).map(x => {
     const v = x === '全部' ? '' : x;
-    return '<button class="chip ' + (cur === v ? cls : '') + '" data-v="' + esc(v) + '">' + esc(x) + '</button>';
+    return '<button type="button" class="chip ' + (cur === v ? cls : '') + '" data-v="' + esc(v) + '">' + esc(x) + '</button>';
   }).join('');
   $('filterSeg').innerHTML = mk(SEGS, fSeg, 'on');
   $('filterCult').innerHTML = mk(CULTS.map(c => c.k), fCult, 'on-g');
+  const active = [fSeg, fCult].filter(Boolean);
+  $('btnFilter').textContent = '🔎 篩選：' + (active.length ? active.join('、') : '全部') + ($('filterPanel').hidden ? ' ▾' : ' ▴');
+  $('btnFilter').setAttribute('aria-expanded', String(!$('filterPanel').hidden));
 }
 function setEmpty(icon, title, desc, retry){
-  $('emptyIcon').textContent = icon; $('emptyTitle').textContent = title; $('emptyDesc').textContent = desc;
-  $('btnRetry').classList.toggle('hidden', !retry);
+  $('emptyIcon').textContent = icon; $('emptyTitle').textContent = title; $('emptyDesc').textContent = desc; $('btnRetry').hidden = !retry;
+}
+function noteHTML(p){
+  const lk = !!liked[p.seat];
+  const quote = p.joy ? ['最大的快樂', p.joy] : (p.learn ? ['最大的學習', p.learn] : null);
+  let tb = '';
+  if (token && adminData) {
+    const full = (adminData.roster.find(s => s.seat === p.seat) || {}).name || '';
+    tb = '<div class="teacher-box" data-stop>👩‍🏫 <b>老師專用</b>　完整姓名：<b>' + esc(full) + '</b>' +
+      '<div class="row"><button type="button" class="btn btn-sm" data-a="hide" data-s="' + esc(p.seat) + '">隱藏此則</button>' +
+      '<button type="button" class="btn btn-sm btn-danger" data-a="del" data-s="' + esc(p.seat) + '">刪除</button></div></div>';
+  }
+  return '<article class="note rise" data-open="' + esc(p.seat) + '">' +
+    '<div class="note-head"><span>' + labelOf(p) + '</span><span>' + esc(fmtTime(p.createdAt).slice(5,16)) + '</span></div>' +
+    '<h3 class="note-title">' + esc(p.title) + '</h3>' +
+    '<div class="tags">' + p.segs.slice(0,2).map(segTag).join('') + moreTag(p.segs.length - 2) + '</div>' +
+    '<div class="tags">' + p.cults.slice(0,2).map(cultTag).join('') + moreTag(p.cults.length - 2) + '</div>' +
+    '<div class="excerpt">' + (p.what ? '<p class="clamp clamp3">' + esc(p.what) + '</p>' : '') + '</div>' +
+    (quote ? '<blockquote class="quote"><small>' + quote[0] + '</small><span class="clamp clamp2">「' + esc(quote[1]) + '」</span></blockquote>' : '') +
+    '<div class="note-foot"><span>點擊閱讀全文 →</span>' +
+    '<button type="button" class="like' + (lk ? ' on' : '') + '" data-like="' + esc(p.seat) + '" aria-label="按讚">' + (lk ? '❤️' : '🤍') + ' <span>' + (p.likes || 0) + '</span></button></div>' + tb +
+  '</article>';
 }
 function renderWall(){
   let list = posts.slice();
   if (fSeg) list = list.filter(p => p.segs.includes(fSeg));
   if (fCult) list = list.filter(p => p.cults.includes(fCult));
-  $('wallCount').textContent = loaded && !loadErr ? '共 ' + list.length + ' 則心得' : '';
+  $('wallCount').textContent = loaded && !loadErr ? '（共 ' + list.length + ' 則）' : '';
   if (!loaded) setEmpty('⏳', '載入中…', '正在讀取全班的心得，請稍等一下。', false);
   else if (loadErr) setEmpty('⚠️', '讀取失敗', loadErr, true);
   else if (!posts.length) setEmpty('🌱', '還沒有人發表心得', '成為第一位分享的人吧！', false);
   else setEmpty('🔎', '沒有符合條件的心得', '換一個篩選條件看看。', false);
-  $('wallEmpty').classList.toggle('hidden', list.length > 0);
-  $('wall').innerHTML = list.map(p => {
-    const lk = !!liked[p.seat];
-    return '<article class="card p-4 mb-4 break-inside-avoid cursor-pointer rise" data-open="' + esc(p.seat) + '">' +
-      '<div class="flex justify-between items-center"><span class="font-bold">' + labelOf(p) + '</span><span class="text-xs">' + esc(fmtTime(p.createdAt).slice(5,16)) + '</span></div>' +
-      '<h3 class="mt-2 text-lg font-black leading-snug">' + esc(p.title) + '</h3>' +
-      '<div class="mt-2 flex flex-wrap gap-1">' + p.segs.map(segTag).join('') + '</div>' +
-      '<div class="mt-2 flex flex-wrap gap-1">' + p.cults.map(cultTag).join('') + '</div>' +
-      '<div class="mt-3 space-y-1 text-sm">' +
-        (p.what ? '<p class="clamp2"><b>What：</b>' + esc(p.what) + '</p>' : '') +
-        (p.and ? '<p class="clamp2"><b>And：</b>' + esc(p.and) + '</p>' : '') +
-        (p.learn ? '<p class="clamp2"><b>So What：</b>' + esc(p.learn) + '</p>' : '') +
-      '</div>' +
-      '<div class="mt-3 flex justify-between items-center"><span class="text-sm font-bold">點擊閱讀全文</span>' +
-      '<button class="btn btn-sm ' + (lk ? 'btn-main' : 'btn-soft') + '" data-like="' + esc(p.seat) + '" aria-label="按讚">' + (lk ? '❤️' : '🤍') + ' <span>' + (p.likes || 0) + '</span></button></div>' +
-    '</article>';
-  }).join('');
+  $('wallEmpty').hidden = list.length > 0;
+  $('wall').innerHTML = list.map(noteHTML).join('');
 }
-function renderAll(){ renderProgress(); renderFilters(); renderWall(); }
+function renderAll(){ renderProgress(); renderFilters(); renderWall(); if (token) renderAdmin(); }
 
+$('btnFilter').addEventListener('click', () => { $('filterPanel').hidden = !$('filterPanel').hidden; renderFilters(); });
 $('filterSeg').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; fSeg = b.dataset.v; renderFilters(); renderWall(); });
 $('filterCult').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; fCult = b.dataset.v; renderFilters(); renderWall(); });
 $('btnRetry').addEventListener('click', () => { loaded = false; renderWall(); load(); });
 
 $('wall').addEventListener('click', e => {
+  const act = e.target.closest('[data-a]');
+  if (act) { e.stopPropagation(); teacherAction(act.dataset.a, act.dataset.s); return; }
+  if (e.target.closest('[data-stop]')) return;
   const lb = e.target.closest('[data-like]');
   if (lb) { e.stopPropagation(); toggleLike(lb.dataset.like); return; }
   if (e.target.closest('[data-tip]')) return;
@@ -399,19 +547,19 @@ function toggleLike(seat){
 
 /* ========== 詳情 ========== */
 function detailHTML(p){
-  const sec = (t, v) => v ? '<div class="mt-3"><p class="font-bold">' + t + '</p><p class="whitespace-pre-wrap mt-1">' + esc(v) + '</p></div>' : '';
-  return '<p class="font-bold">' + labelOf(p) + '　<span class="text-sm">' + esc(fmtTime(p.createdAt)) + '</span></p>' +
-    '<h2 class="mt-1 text-2xl font-black leading-snug">' + esc(p.title) + '</h2>' +
-    '<div class="mt-3 flex flex-wrap gap-1">' + p.segs.map(segTag).join('') + '</div>' +
-    '<div class="mt-2 flex flex-wrap gap-1">' + p.cults.map(cultTag).join('') + '</div>' +
-    '<hr class="my-4 border-black">' +
+  const sec = (t, v) => v ? '<div class="detail-sec"><b>' + t + '</b><p>' + esc(v) + '</p></div>' : '';
+  return '<p><b>' + labelOf(p) + '</b>　<small>' + esc(fmtTime(p.createdAt)) + '</small></p>' +
+    '<h2 style="font-size:1.7rem;font-weight:900;margin-top:4px">' + esc(p.title) + '</h2>' +
+    '<div class="tags">' + p.segs.map(segTag).join('') + '</div>' +
+    '<div class="tags">' + p.cults.map(cultTag).join('') + '</div>' +
+    '<hr class="rule">' +
     sec('What（服務學習內容）', p.what) + sec('And（過程摘要）', p.and) +
-    '<p class="mt-5 font-black">So What（學習要點）</p>' +
+    '<h3 style="margin-top:20px;font-size:1.15rem">So What（學習要點）</h3>' +
     sec('😊 服務中最大的快樂', p.joy) + sec('📚 服務中最大的學習', p.learn) + sec('💪 最主要的挫折與如何克服', p.frus) +
-    '<p class="mt-5 font-bold">❤️ ' + (p.likes || 0) + ' 個讚</p>';
+    '<p style="margin-top:18px"><b>❤️ ' + (p.likes || 0) + ' 個讚</b></p>';
 }
 function openDetail(seat){
-  const p = posts.find(x => x.seat === seat); if (!p) return;
+  const p = posts.find(x => x.seat === seat) || (adminData && adminData.posts.find(x => x.seat === seat)); if (!p) return;
   $('detailBody').innerHTML = detailHTML(p); openM('mDetail');
 }
 
@@ -420,7 +568,7 @@ function buildForm(){
   $('fStudent').innerHTML = '<option value="">— 請選擇 —</option>' + roster.map(s =>
     '<option value="' + esc(s.seat) + '">' + esc(s.seat + ' ' + s.name) + (isPosted(s.seat) ? ' ✅' : '') + '</option>').join('');
   $('fSegs').innerHTML = SEGS.map(s => '<label class="seg-opt"><input type="checkbox" name="seg" value="' + esc(s) + '"><span>' + esc(s) + '</span></label>').join('');
-  $('fCults').innerHTML = CULTS.map(c => '<label class="opt"><input type="checkbox" name="cult" value="' + esc(c.k) + '"><span><b>' + esc(c.s) + '</b><br><span class="tag tag-cult mt-1" style="cursor:default">' + esc(c.k) + '</span></span></label>').join('');
+  $('fCults').innerHTML = CULTS.map(c => '<label class="opt"><input type="checkbox" name="cult" value="' + esc(c.k) + '"><span><b>' + esc(c.s) + '</b><br><span class="tag tag-cult" style="cursor:default">' + esc(c.k) + '</span></span></label>').join('');
 }
 function fillForm(p){
   $('fTitle').value = p ? p.title : '';
@@ -434,8 +582,8 @@ function onPickStudent(){
   const posted = !!seat && isPosted(seat), mine = posted && !!keyOf(seat);
   const p = posts.find(x => x.seat === seat);
   fillForm(mine && p ? p : null);
-  $('editHint').classList.toggle('hidden', !(mine && p));
-  $('lockHint').classList.toggle('hidden', !(posted && !mine));
+  $('editHint').hidden = !(mine && p);
+  $('lockHint').hidden = !(posted && !mine);
   $('btnSubmit').disabled = posted && !mine;
 }
 function openPost(){
@@ -447,6 +595,7 @@ function openPost(){
   openM('mPost');
 }
 $('btnPost').addEventListener('click', openPost);
+$('fab').addEventListener('click', openPost);
 $('fStudent').addEventListener('change', onPickStudent);
 $('formPost').addEventListener('submit', e => {
   e.preventDefault();
@@ -478,29 +627,31 @@ $('formPost').addEventListener('submit', e => {
     .then(() => { btn.disabled = false; btn.textContent = '送出心得 🎁'; });
 });
 
-/* ========== 心得牆 ========== */
-$('btnWall').addEventListener('click', () => {
-  document.querySelector('section').scrollIntoView({behavior:'smooth', block:'start'});
-});
-
-/* ========== 教師後台 ========== */
-function closeAdmin(){ $('admin').classList.add('hidden'); adminData = null; lockScroll(); }
-$('btnLock').addEventListener('click', () => {
-  if (token) { openAdmin(); return; }
-  $('fPwd').value = ''; $('pwdErr').classList.add('hidden'); openM('mPwd'); setTimeout(() => $('fPwd').focus(), 50);
+/* ========== 教師模式 ========== */
+function setTeacher(t){
+  token = t;
+  try { t ? sessionStorage.setItem('fudeToken', t) : sessionStorage.removeItem('fudeToken'); } catch(e){}
+  $('teacherPanel').hidden = !t; $('teacherTag').hidden = !t; $('teacherBtn').hidden = !!t;
+  if (!t) adminData = null;
+  renderWall();
+}
+function loadAdmin(silent){
+  return api('admin').then(d => { adminData = d; renderAdmin(); renderWall(); })
+    .catch(err => { if (!silent) toast(err.message); });
+}
+$('teacherBtn').addEventListener('click', () => {
+  $('formPwd').reset(); $('pwdErr').hidden = true; openM('mLogin'); setTimeout(() => $('fPwd').focus(), 50);
 });
 $('formPwd').addEventListener('submit', e => {
   e.preventDefault();
   const btn = $('btnLogin'); btn.disabled = true;
-  api('login', {password: $('fPwd').value}).then(r => { setToken(r.token); closeM('mPwd'); openAdmin(); })
-    .catch(err => { $('pwdErr').textContent = err.message + '，請再試一次。'; $('pwdErr').classList.remove('hidden'); })
+  api('login', {password: $('fPwd').value}).then(r => {
+    setTeacher(r.token); closeM('mLogin'); toast('👩‍🏫 已進入教師模式');
+    loadAdmin().then(() => $('teacherPanel').scrollIntoView({behavior:'smooth'}));
+  }).catch(err => { $('pwdErr').textContent = '⚠️ ' + err.message + '，請再試一次。'; $('pwdErr').hidden = false; })
     .then(() => { btn.disabled = false; });
 });
-function openAdmin(){
-  api('admin').then(d => { adminData = d; $('admin').classList.remove('hidden'); lockScroll(); renderAdmin(); })
-    .catch(err => toast(err.message));
-}
-$('btnLogout').addEventListener('click', () => { api('logout').catch(() => {}); setToken(''); closeAdmin(); });
+$('btnLogout').addEventListener('click', () => { api('logout').catch(() => {}); setTeacher(''); toast('已登出教師模式'); window.scrollTo({top:0, behavior:'smooth'}); });
 $('admFilter').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   admFilter = b.dataset.f;
@@ -517,39 +668,41 @@ function renderAdmin(){
     const p = map[s.seat];
     if (!p) return '<tr><td>' + esc(s.seat) + '</td><td>' + esc(s.name) + '</td><td>⬜ 未繳交</td><td></td><td></td><td></td><td></td></tr>';
     return '<tr><td>' + esc(s.seat) + '</td><td>' + esc(s.name) + '</td>' +
-      '<td>✅ 已繳交' + (p.hidden ? '（已隱藏）' : '') + '</td>' +
-      '<td class="whitespace-nowrap">' + esc(fmtTime(p.createdAt)) + '</td><td>' + esc(p.title) + '</td><td>' + (p.likes || 0) + '</td>' +
-      '<td><div class="flex flex-wrap gap-1">' +
-        '<button class="btn btn-soft btn-sm" data-a="view" data-s="' + esc(p.seat) + '">檢視全文</button>' +
-        '<button class="btn btn-sub btn-sm" data-a="hide" data-s="' + esc(p.seat) + '">' + (p.hidden ? '設為公開' : '設為隱藏') + '</button>' +
-        '<button class="btn btn-danger btn-sm" data-a="del" data-s="' + esc(p.seat) + '">刪除</button>' +
+      '<td>✅ 已繳交' + (p.hidden ? '<br>（已隱藏）' : '') + '</td>' +
+      '<td style="white-space:nowrap">' + esc(fmtTime(p.createdAt)) + '</td><td>' + esc(p.title) + '</td><td>' + (p.likes || 0) + '</td>' +
+      '<td><div class="row">' +
+        '<button type="button" class="btn btn-sm" data-a="view" data-s="' + esc(p.seat) + '">檢視全文</button>' +
+        '<button type="button" class="btn btn-sm btn-sub" data-a="hide" data-s="' + esc(p.seat) + '">' + (p.hidden ? '設為公開' : '設為隱藏') + '</button>' +
+        '<button type="button" class="btn btn-sm btn-danger" data-a="del" data-s="' + esc(p.seat) + '">刪除</button>' +
       '</div></td></tr>';
   }).join('');
 }
-$('admBody').addEventListener('click', e => {
-  const b = e.target.closest('[data-a]'); if (!b) return;
-  const seat = b.dataset.s, p = adminData.posts.find(x => x.seat === seat); if (!p) return;
-  const refresh = () => Promise.all([api('admin').then(d => { adminData = d; renderAdmin(); }), load(true)]);
-  if (b.dataset.a === 'view') { $('detailBody').innerHTML = detailHTML(p); openM('mDetail'); }
-  if (b.dataset.a === 'hide') {
-    api('hide', {seat, hidden: !p.hidden}).then(() => refresh()).then(() => toast(p.hidden ? '已設為公開' : '已隱藏，前台不再顯示')).catch(err => toast(err.message));
+function teacherAction(a, seat){
+  const p = adminData && adminData.posts.find(x => x.seat === seat); if (!p) return;
+  const refresh = () => Promise.all([loadAdmin(true), load(true)]);
+  if (a === 'view') { $('detailBody').innerHTML = detailHTML(p); openM('mDetail'); }
+  if (a === 'hide') {
+    const to = !p.hidden;
+    api('hide', {seat, hidden: to}).then(refresh).then(() => toast(to ? '已隱藏，學生看不到這則了' : '已設為公開')).catch(err => toast(err.message));
   }
-  if (b.dataset.a === 'del' && confirm('確定要刪除 ' + seat + ' ' + p.name + ' 的心得嗎？刪除後無法復原。')) {
-    api('delete', {seat}).then(() => refresh()).then(() => toast('已刪除')).catch(err => toast(err.message));
+  if (a === 'del' && confirm('確定要刪除 ' + seat + ' ' + p.name + ' 的心得嗎？刪除後無法復原。')) {
+    api('delete', {seat}).then(refresh).then(() => toast('已刪除')).catch(err => toast(err.message));
   }
-});
+}
+$('admBody').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) teacherAction(b.dataset.a, b.dataset.s); });
 $('btnReset').addEventListener('click', () => {
   if (!confirm('這會刪除「所有」心得（名單保留）。確定要繼續嗎？')) return;
   if (!confirm('再確認一次：資料清空後無法復原，真的要清空嗎？')) return;
-  api('reset').then(() => Promise.all([api('admin').then(d => { adminData = d; renderAdmin(); }), load(true)])).then(() => toast('已清空所有心得')).catch(err => toast(err.message));
+  api('reset').then(() => Promise.all([loadAdmin(true), load(true)])).then(() => toast('已清空所有心得')).catch(err => toast(err.message));
 });
 $('btnCsv').addEventListener('click', () => {
+  toast('匯出中，請稍等…');
   api('export').then(r => {
     const d = new Date(), pad = n => String(n).padStart(2, '0');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + r.csv], {type:'text/csv;charset=utf-8;'}));
-    a.download = '103班_福德關懷心得_' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '.csv';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    a.download = '103班_服務學習心得_' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     toast('已匯出 CSV');
   }).catch(err => toast(err.message));
 });
@@ -570,10 +723,11 @@ $('btnCsv').addEventListener('click', () => {
 })();
 
 /* ========== 啟動：載入資料，並每 30 秒自動更新全班心得牆 ========== */
+setTeacher(token);
 renderAll();
 load();
 setInterval(() => {
-  if (document.visibilityState === 'visible' && $('mPost').classList.contains('hidden')) load(true);
+  if (document.visibilityState === 'visible' && !anyModal()) load(true);
 }, 30000);
 })();
 </script>
