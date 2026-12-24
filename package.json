@@ -1,0 +1,10 @@
+{
+  "name": "fude-care-wall-103",
+  "version": "1.0.0",
+  "description": "永平高中 103 班｜福德護理之家關懷活動 心得分享牆",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node tests/test_backend.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}
