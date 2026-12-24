@@ -91,7 +91,7 @@
       <div id="filterSeg" class="flex flex-wrap gap-2"></div>
     </div>
     <div class="flex flex-wrap items-center gap-2 mt-3">
-      <span class="font-bold mr-1">跨文化視角：</span>
+      <span class="font-bold mr-1">我的經驗：</span>
       <div id="filterCult" class="flex flex-wrap gap-2"></div>
     </div>
   </div>
@@ -130,7 +130,8 @@
     <p class="mt-5 font-bold">印象最深的活動環節 <span class="text-sm">（可複選）</span></p>
     <div id="fSegs" class="mt-2 flex flex-wrap gap-2"></div>
 
-    <p class="mt-5 font-bold">跨文化溝通視角 <span class="text-sm">（可複選）</span></p>
+    <p class="mt-5 font-bold text-lg">哪些句子像你今天的經驗？</p>
+    <p class="mt-1 text-sm">打勾就好，不用寫字，可以選好幾個。例如你聽阿公講年輕時當兵的故事，就勾「我發現長輩有我原本不知道的故事」。</p>
     <div id="fCults" class="mt-2 grid md:grid-cols-2 gap-2"></div>
 
     <h3 class="mt-7 text-lg font-black">🌿 服務學習反思（What／And／So What）</h3>
@@ -227,12 +228,12 @@
 /* ========== 固定內容 ========== */
 const SEGS = ['相見歡＆交換禮物','爺孫共舞：舞動聖誕','共拍氣球','彈力帶上肢運動','愛的膚慰（按摩）','牽起彼此的手'];
 const CULTS = [
-  {k:'看見冰山下', d:'不只是玩遊戲，我從聊天中看見了長輩內心的故事、價值觀或家庭記憶。'},
-  {k:'打破刻板印象', d:'我原本對長輩有些既定印象，但今天相處後發現其實不是我想的那樣。'},
-  {k:'不同，不等於錯', d:'長輩的反應或想法跟我很不一樣，但我學會先觀察、不急著下判斷。'},
-  {k:'放下「我以為的正常」', d:'不強求用年輕人的方式互動，而是試著配合長輩感到舒服的節奏與方式。'},
-  {k:'原來我們不一樣', d:'雖然同樣身在現場，但不同世代的成長背景大不同，讓我好奇想多了解。'},
-  {k:'共創屬於我們的時刻', d:'不只是單方面服務，而是我和長輩一起創造出雙方都很開心的新回憶。'}
+  {k:'看見冰山下', s:'我發現長輩有我原本不知道的故事或回憶', d:'不只是玩遊戲，我從聊天中看見了長輩內心的故事、價值觀或家庭記憶。'},
+  {k:'打破刻板印象', s:'相處之後，長輩跟我原本想的不一樣', d:'我原本對長輩有些既定印象，但今天相處後發現其實不是我想的那樣。'},
+  {k:'不同，不等於錯', s:'長輩的想法和我很不同，但我先聽、不急著批評', d:'長輩的反應或想法跟我很不一樣，但我學會先觀察、不急著下判斷。'},
+  {k:'放下「我以為的正常」', s:'我配合長輩的節奏，而不是用我習慣的方式', d:'不強求用年輕人的方式互動，而是試著配合長輩感到舒服的節奏與方式。'},
+  {k:'原來我們不一樣', s:'我發現我們年代不同、成長經驗差很多，想多了解', d:'雖然同樣身在現場，但不同世代的成長背景大不同，讓我好奇想多了解。'},
+  {k:'共創屬於我們的時刻', s:'我和長輩一起做了讓雙方都開心的事', d:'不只是單方面服務，而是我和長輩一起創造出雙方都很開心的新回憶。'}
 ];
 
 /* ========== 工具 ========== */
@@ -429,7 +430,7 @@ function buildForm(){
   $('fStudent').innerHTML = '<option value="">— 請選擇 —</option>' + roster.map(s =>
     '<option value="' + esc(s.seat) + '">' + esc(s.seat + ' ' + s.name) + (isPosted(s.seat) ? ' ✅' : '') + '</option>').join('');
   $('fSegs').innerHTML = SEGS.map(s => '<label class="seg-opt"><input type="checkbox" name="seg" value="' + esc(s) + '"><span>' + esc(s) + '</span></label>').join('');
-  $('fCults').innerHTML = CULTS.map(c => '<label class="opt"><input type="checkbox" name="cult" value="' + esc(c.k) + '"><span><b>' + esc(c.k) + '</b><br><span class="text-sm">' + esc(c.d) + '</span></span></label>').join('');
+  $('fCults').innerHTML = CULTS.map(c => '<label class="opt"><input type="checkbox" name="cult" value="' + esc(c.k) + '"><span><b>' + esc(c.s) + '</b><br><span class="tag tag-cult mt-1" style="cursor:default">' + esc(c.k) + '</span></span></label>').join('');
 }
 function fillForm(p){
   $('fTitle').value = p ? p.title : '';
